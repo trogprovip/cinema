@@ -1,139 +1,138 @@
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #F0F8F8;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f8f8;
 }
 .sidebar {
-    width: 250px;
-    height: 100vh;
-    background-color: #2F3E46;
-    color: #FFFFFF;
-    position: fixed;
-    top: 0;
-    left: 0;
-    padding-top: 20px;
-    transition: all 0.3s;
+  width: 250px;
+  height: 100vh;
+  background-color: #2f3e46;
+  color: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+  transition: all 0.3s;
 }
 .sidebar.hidden {
-    left: -250px;
+  left: -250px;
 }
 .sidebar h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 18px;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 18px;
 }
 .sidebar ul {
-    list-style-type: none;
-    padding: 0;
+  list-style-type: none;
+  padding: 0;
 }
 .sidebar a {
-    text-decoration: none;
-    color: #FFFFFF;
+  text-decoration: none;
+  color: #ffffff;
 }
 .sidebar ul li {
-    padding: 15px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    position: relative;
+  padding: 15px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
 }
-.sidebar ul li:hover, .sidebar ul li.active {
-    background-color: #3A4A52;
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background-color: #3a4a52;
 }
 .sidebar ul li i {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 .submenu-item {
-    display: none;
-    padding-left: 20px;
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.5s ease-out;
+  display: none;
+  padding-left: 20px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.5s ease-out;
 }
 .submenu-item i {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 .submenu-item:hover {
-    background-color: #3A4A52;
+  background-color: #3a4a52;
 }
 .header {
-    height: 50px;
-    background-color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    position: fixed;
-    top: 0;
-    left: 250px;
-    right: 0;
-    transition: all 0.3s;
+  height: 50px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+  transition: all 0.3s;
 }
 .header.shifted {
-    left: 0;
+  left: 0;
 }
 .header .menu-icon {
-    font-size: 24px;
-    cursor: pointer;
+  font-size: 24px;
+  cursor: pointer;
 }
 .header .user-info {
-    display: flex;
-    align-items: center;
-    font-size: 18px ;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
 }
 .header .user-info img {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    margin-right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
 }
 .content {
-    margin-left: 250px;
-    padding: 70px 20px 20px 20px;
-    transition: all 0.3s;
+  margin-left: 250px;
+  padding: 70px 20px 20px 20px;
+  transition: all 0.3s;
 }
 .content.shifted {
-    margin-left: 0;
+  margin-left: 0;
 }
 .screen-hd {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 }
 .screening-button {
-    width: 90px;
-    padding: 5px; 
-    margin: 5px 0; 
-    border: 1px solid gray; 
-    border-radius: 5px; 
-    
+  width: 90px;
+  padding: 5px;
+  margin: 5px 0;
+  border: 1px solid gray;
+  border-radius: 5px;
 }
 .showtime-button {
-    width: 100px;
-    padding: 5px; 
-    margin: 5px 0; 
-    border: 1px solid gray; 
-    border-radius: 5px; 
-    
+  width: 100px;
+  padding: 5px;
+  margin: 5px 0;
+  border: 1px solid gray;
+  border-radius: 5px;
 }
 
 /* revenue css */
-.revenue_title{
-    text-transform: uppercase;
-    font-size: 3rem;
-    text-align: center;
-    line-height: 4rem;
+.revenue_title {
+  text-transform: uppercase;
+  font-size: 3rem;
+  text-align: center;
+  line-height: 4rem;
 }
 
-.revenue_select{
-    display: flex;
-    font-size: 1.6rem;
-    line-height: 3rem;
+.revenue_select {
+  display: flex;
+  font-size: 1.6rem;
+  line-height: 3rem;
 }
 
-.revenue_as_time{
-    margin-left: 2rem;
+.revenue_as_time {
+  margin-left: 2rem;
 }
 
-.select{
-    padding: 0.3rem 1rem;
+.select {
+  padding: 0.3rem 1rem;
 }

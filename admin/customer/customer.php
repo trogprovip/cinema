@@ -1,30 +1,43 @@
 <?php 
-include '../../user/db_connection.php';
-$search = isset($_GET['search']) ? addslashes($_GET['search']) : '';
-    
-
-// xoá ưu đãi
+// Xoá khách hàng
 if (isset($_GET['delete'])) {
     $id_to_delete = intval(trim($_GET['delete']));
 
-    // Chuẩn bị câu truy vấn xóa
-    $stmt = $conn->prepare("DELETE FROM customers WHERE id = ?");
-
-    if ($stmt === false) {
-        die('Lỗi câu lệnh SQL: ' . htmlspecialchars($conn->error));
+    // 1. Kiểm tra xem khách này có đơn đặt vé không
+    $check = $conn->prepare("SELECT COUNT(*) FROM ticketbookings WHERE customer_id = ?");
+    if ($check === false) {
+        die('Lỗi câu lệnh SQL (check): ' . htmlspecialchars($conn->error));
     }
+    $check->bind_param("i", $id_to_delete);
+    $check->execute();
+    $check->bind_result($booking_count);
+    $check->fetch();
+    $check->close();
 
-    $stmt->bind_param("i", $id_to_delete);
-
-    // Thực hiện câu truy vấn
-    if ($stmt->execute()) {
-        echo "Xóa nhân viên thành công!";
+    if ($booking_count > 0) {
+        // Có booking → không cho xoá
+        echo "<script>alert('Khách hàng này đã có đơn đặt vé, không được phép xoá!'); 
+              window.location.href='customer.php';</script>";
     } else {
-        echo "Lỗi: " . $stmt->error;
-    }
+        // 2. Không có booking → cho xoá
+        $stmt = $conn->prepare("DELETE FROM customers WHERE id = ?");
+        if ($stmt === false) {
+            die('Lỗi câu lệnh SQL (delete): ' . htmlspecialchars($conn->error));
+        }
 
-    $stmt->close();
+        $stmt->bind_param("i", $id_to_delete);
+
+        if ($stmt->execute()) {
+            echo "<script>alert('Xoá khách hàng thành công!'); 
+                  window.location.href='customer.php';</script>";
+        } else {
+            echo "Lỗi: " . $stmt->error;
+        }
+
+        $stmt->close();
+    }
 }
+
 
 
 
@@ -33,11 +46,14 @@ if (isset($_GET['delete'])) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+        integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="../css/mainadmin.css">
     <link rel="stylesheet" href="../movie_management/ad_movie.css">
@@ -47,10 +63,12 @@ if (isset($_GET['delete'])) {
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
-<div class="sidebar">
+    <div class="sidebar">
         <h2>
             <a href="../admin.php">
 
@@ -65,15 +83,15 @@ if (isset($_GET['delete'])) {
                     Quản lý phim
                 </li>
             </a>
-            
+
             <li class="active" onclick="toggleSubmenu(this)">
                 <i class="fas fa-cube"></i>
                 Quản lý rạp phim
                 <i class="fas fa-chevron-right" style="position: absolute; right: 20px;"></i>
             </li>
-            
-         
-           
+
+
+
             <a href="../showtime_management/showtime.php">
                 <li class="submenu-item">
                     <i class="fas fa-caret-right"></i>
@@ -124,10 +142,10 @@ if (isset($_GET['delete'])) {
             </a>
         </ul>
     </div>
-    
 
-  
-    
+
+
+
 
 
     <div class="header">
@@ -147,17 +165,18 @@ if (isset($_GET['delete'])) {
                 <div class="ad_nav">
                     <div class="ad_nav_item">
 
-            
+
                         <a href="customer.php" class="reset-button">
                             <button>Hiển thị tất cả</button>
                         </a>
                     </div>
-                    
+
                     <form action="customer.php" method="get">
-                        <input type="text" name="search" required placeholder="Nhập dữ liệu"  value="<?php echo htmlspecialchars($search); ?>"/>
+                        <input type="text" name="search" required placeholder="Nhập dữ liệu"
+                            value="<?php echo htmlspecialchars($search); ?>" />
                         <input type="submit" name="ok" value="search" />
                     </form>
-                    
+
                 </div>
             </div>
             <table>
@@ -170,7 +189,7 @@ if (isset($_GET['delete'])) {
                         <th>Username</th>
                         <th>Password</th>
                         <th>Hành động</th>
-                        
+
                     </tr>
                 </thead>
                 <tbody id="customerList">
@@ -227,15 +246,16 @@ if (isset($_GET['delete'])) {
                 </tbody>
 
             </table>
-                    
+
         </div>
     </div>
-           
-    
+
+
 
     <!-- Sửa phim -->
     <script src="../js/admin.js"></script>
 
-    
+
 </body>
+
 </html>

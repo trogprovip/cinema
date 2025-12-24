@@ -21,7 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if ($stmt === false) {
                 die("Lỗi truy vấn SQL: " . $conn->error);
             }
-    
+    // Giả sử tên input bên form HTML là 'password'
+$password_cs = $_POST['password'];
             $stmt->bind_param("s", $username);
             $stmt->execute();
             $stmt->store_result();
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     $_SESSION['customer_name'] = $customer_name;
                     header('Location: index.php');
                     exit();
-                 
+            
                 } else {
                     $_SESSION['modal_to_show'] =  "incorrectPasswordModal";
                 }
@@ -115,11 +116,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng ký/Đăng nhập</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+        integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="icon" href="../assets/img/logo4S-onlyic.png" type="x-icon">
@@ -129,14 +133,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <div class="app">
-    <header class="hd">
+        <header class="hd">
             <div class="grid">
                 <div class="hd__main">
-        
+
                     <ul class="hd__left">
                         <li class="hd__logo">
                             <a href="index.php" class="hd__logo-link">
@@ -163,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 </a>
                                 <a href="cinemas/Showing_Movies/4SCinema_ThanhXuan.php" class="hd__local-link">
                                     4SCinema Thanh Xuân
-                                </a>                           
+                                </a>
                             </div>
                         </li>
                         <li class="hd__nav-item">
@@ -174,7 +180,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         </li>
                     </ul>
 
-                   
+
                     <ul class="hd__right">
                         <li class="hd__search">
                             <div class="hd__search-wr">
@@ -185,7 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <li class="hd__login">
                             <i class="hd__login-icon fa-regular fa-circle-user"></i>
                             <a href="login.php" class="hd__login-link">
-                                    
+
                                 Đăng nhập
                             </a>
                         </li>
@@ -196,104 +202,93 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
         <div class="login">
-                <div class="login-form login-form-login">
-                    <form id="loginForm" action="login.php" method="post">
-                        <h1>Đăng nhập</h1>
-                        <div class="input-box">
-                            <input
-                                type="text"
-                                id="username"
-                                name="username"
-                                required
-                                placeholder="Tên đăng nhập"
-                                minlength="5"
-                                maxlength="50"
-                                required
-                                oninvalid="this.setCustomValidity('Độ dài tên đăng nhập phải nằm trong khoảng 5-50 ký tự.')"
-                                oninput="this.setCustomValidity('')"
-                                value="<?= htmlspecialchars($_POST['username'] ?? '') ?>"
-                            >
-                        </div>
-                        <div class="input-box">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password_cs"
-                                required
-                                placeholder="Mật khẩu"
-                                minlength="6"
-                            >
-                            <i class="fa-solid fa-lock"></i>
-                            <small class="error-message"></small>
-                        </div>
-                        <div class="remember-forgot">
-                            <label>
-                                <input type="checkbox"> Lưu mật khẩu đăng nhập
-                            </label>
-                            <a href="forgot_pw.php">Quên mật khẩu</a>
-                        </div>
-                        <button class="btn" type="submit" name="login">ĐĂNG NHẬP</button>
-                        <div class="register-link">
-                            <p>Bạn chưa có tài khoản? <a href="#" class="switch-to-register">Đăng ký</a></p>
-                        </div>
-                    </form>
-                </div>
-            
-                <div class="login-form login-form-register">
-                    <form action="login.php" method="POST">
-                        <h1>Đăng ký</h1>
-                        <div class="input-box">
-                            <input type="text" name="customer_name" required placeholder="Họ và tên">
-                            <i class="fa-solid fa-pen"></i>
-                        </div>
-                        <div class="input-box">
-                            <input type="number" name="phone" required placeholder="Số điện thoại" pattern="(84|0[3|5|7|8|9])+([0-9]{8})\b">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <div class="input-box">
-                            <input type="email" name="email" required placeholder="Email"   onblur="validateEmail(this)">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="input-box">
-                            <input type="text" name="username" required placeholder="Tên đăng nhập" minlength="4">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <div class="input-box">
-                            <input type="password" name="password_cs" required placeholder="Mật khẩu" minlength="6">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <div class="input-box">
-                                <input type="password" name="confirm_password" required placeholder="Xác thực mật khẩu" minlength="6">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <div class="remember-forgot">
-                            <label>
-                                <input type="checkbox"> Khách hàng đồng ý với các <a href="policy.php" >điều khoản và chính sách bảo mật</a>
-                                của 4SCinema
-                            </label>
-                        </div>
-                        <button class="btn" name="register">ĐĂNG KÝ</button>
-                        <div class="login-link">
-                            <p>Bạn chưa có tài khoản? <a href="#" class="switch-to-login">Đăng nhập</a></p>
-                        </div>
-                    </form>
-                </div>
+            <div class="login-form login-form-login">
+                <form id="loginForm" action="login.php" method="post">
+                    <h1>Đăng nhập</h1>
+                    <div class="input-box">
+                        <input type="text" id="username" name="username" required placeholder="Tên đăng nhập"
+                            minlength="5" maxlength="50" required
+                            oninvalid="this.setCustomValidity('Độ dài tên đăng nhập phải nằm trong khoảng 5-50 ký tự.')"
+                            oninput="this.setCustomValidity('')"
+                            value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="password" name="password_cs" required placeholder="Mật khẩu"
+                            minlength="6">
+                        <i class="fa-solid fa-lock"></i>
+                        <small class="error-message"></small>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox"> Lưu mật khẩu đăng nhập
+                        </label>
+                        <a href="forgot_pw.php">Quên mật khẩu</a>
+                    </div>
+                    <button class="btn" type="submit" name="login">ĐĂNG NHẬP</button>
+                    <div class="register-link">
+                        <p>Bạn chưa có tài khoản? <a href="#" class="switch-to-register">Đăng ký</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="login-form login-form-register">
+                <form action="login.php" method="POST">
+                    <h1>Đăng ký</h1>
+                    <div class="input-box">
+                        <input type="text" name="customer_name" required placeholder="Họ và tên">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="number" name="phone" required placeholder="Số điện thoại"
+                            pattern="(84|0[3|5|7|8|9])+([0-9]{8})\b">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="email" name="email" required placeholder="Email" onblur="validateEmail(this)">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" name="username" required placeholder="Tên đăng nhập" minlength="4">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" name="password_cs" required placeholder="Mật khẩu" minlength="6">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" name="confirm_password" required placeholder="Xác thực mật khẩu"
+                            minlength="6">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox"> Khách hàng đồng ý với các <a href="policy.php">điều khoản và chính
+                                sách bảo mật</a>
+                            của 4SCinema
+                        </label>
+                    </div>
+                    <button class="btn" name="register">ĐĂNG KÝ</button>
+                    <div class="login-link">
+                        <p>Bạn chưa có tài khoản? <a href="#" class="switch-to-login">Đăng nhập</a></p>
+                    </div>
+                </form>
+            </div>
 
 
-                
-                
+
+
         </div>
-        
+
         <div class="modal-none">
 
             <!-- Modal cho đăng ký thành công -->
-            <div class="modal" id="registerSuccessModal" >
+            <div class="modal" id="registerSuccessModal">
                 <div class="modal-content">
                     <span class="close" onclick="closeModal('registerSuccessModal')">&times;</span>
                     <p>Đăng ký thành công!</p>
                 </div>
             </div>
-    
+
             <!-- Modal cho email đã tồn tại -->
             <div id="emailExistsModal" class="modal">
                 <div class="modal-content">
@@ -317,7 +312,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <p>Tên đăng nhập đã tồn tại!</p>
                 </div>
             </div>
-    
+
             <!-- Modal cho mật khẩu không khớp -->
             <div id="passwordMismatchModal" class="modal">
                 <div class="modal-content">
@@ -325,7 +320,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <p>Mật khẩu không khớp!</p>
                 </div>
             </div>
-    
+
             <!-- Modal cho mật khẩu không đúng khi đăng nhập -->
             <div id="incorrectPasswordModal" class="modal">
                 <div class="modal-content">
@@ -333,7 +328,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <p>Mật khẩu không đúng!</p>
                 </div>
             </div>
-    
+
             <!-- Modal cho tên người dùng không tồn tại -->
             <div id="userNotFoundModal" class="modal">
                 <div class="modal-content">
@@ -342,16 +337,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
             </div>
         </div>
-      
+
     </div>
-    
+
     <script src="../user/script.js"></script>
-    
+
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function() {
         const registerForm = document.querySelector(".login-form-register form");
 
-        registerForm.addEventListener("submit", function (e) {
+        registerForm.addEventListener("submit", function(e) {
             const name = registerForm.customer_name.value.trim();
             const phone = registerForm.phone.value.trim();
             const email = registerForm.email.value.trim(); // Thêm dòng này
@@ -361,7 +356,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             const nameRegex = /^[^\d!@#$%^&*()_+={}[\]|\\:;"'<>,.?/~`]+$/;
             const phoneRegex = /^(84|0[3|5|7|8|9])+([0-9]{8})$/;
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; // Thêm regex cho email
+            const emailRegex =
+                /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/; // Thêm regex cho email
             const usernameLength = username.length;
 
             // Họ và tên không được chứa số hoặc ký tự đặc biệt
@@ -433,17 +429,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     </script>
 
     <?php if (isset($_SESSION['modal_to_show'])): ?>
-        <script>
-            const modalToShow = "<?php echo $_SESSION['modal_to_show']; ?>";
-            console.log(modalToShow);
-            showModal(modalToShow); // Gọi hàm hiển thị modal
-            <?php unset($_SESSION['modal_to_show']);  ?>
-        </script>
+    <script>
+    const modalToShow = "<?php echo $_SESSION['modal_to_show']; ?>";
+    console.log(modalToShow);
+    showModal(modalToShow); // Gọi hàm hiển thị modal
+    <?php unset($_SESSION['modal_to_show']);  ?>
+    </script>
     <?php endif; ?>
-    
-                        
+
+
 
 </body>
 
 </html>
+
 </html>
